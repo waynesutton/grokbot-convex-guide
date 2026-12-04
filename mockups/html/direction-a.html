@@ -1,0 +1,55 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to ship with Convex and Grok Bot</title><link rel="stylesheet" href="fonts.css">
+<style>
+:root{--bg:#281d1d;--bar:#190e0e;--ink:#faf4e9;--mute:#c9c2b8;--peach:#ffd7bf;--ease:cubic-bezier(.23,1,.32,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:'Inter',Arial,sans-serif;font-size:16px;line-height:1.55}
+a{color:inherit}
+header{background:var(--bar);height:72px;display:flex;align-items:center;justify-content:space-between;padding:0 64px}
+header img{height:52px;display:block;margin-left:-14px}
+nav{display:flex;gap:32px;font-family:'Plex Mono',monospace;font-size:13px}
+nav a{text-decoration:none;color:var(--mute);transition:color 140ms var(--ease)}
+@media (hover:hover) and (pointer:fine){nav a:hover{color:var(--ink)}}
+.hero{position:relative;min-height:728px;overflow:hidden;padding:96px 64px 0}
+h1{font-family:'Inter Tight',Arial,sans-serif;font-weight:900;font-size:112px;line-height:.92;letter-spacing:-.045em;margin-top:0;max-width:860px}
+.lead{font-size:22px;line-height:1.45;color:var(--mute);max-width:600px;margin-top:32px}
+.lead b{color:var(--ink);font-weight:700}
+.go{display:flex;gap:40px;margin-top:40px;position:relative;z-index:2}
+.go a{display:inline-flex;align-items:center;gap:12px;font-family:'Plex Mono',monospace;font-size:13px;text-decoration:none;padding:14px 0;border-bottom:2px solid var(--ink);transition:transform 140ms var(--ease)}
+.go a:active{transform:scale(.97)}
+.go svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.go small{color:var(--peach);font-size:13px}
+.stripes{position:absolute;right:0;bottom:0;height:290px;pointer-events:none}
+.steps{padding:96px 64px 120px;display:grid;grid-template-columns:repeat(5,1fr);gap:40px}
+.steps h3{font-family:'Inter Tight',Arial,sans-serif;font-weight:700;font-size:22px;letter-spacing:-.02em;margin:12px 0 12px;line-height:1.15}
+.steps code{display:block;font-family:'Plex Mono',monospace;font-size:13px;color:var(--mute);line-height:1.7;word-break:break-word}
+footer{background:var(--bar);padding:28px 64px;display:flex;justify-content:space-between;font-family:'Plex Mono',monospace;font-size:13px;color:var(--mute)}
+footer a{color:var(--ink)}
+@media (max-width:700px){
+header{padding:0 20px;height:60px}nav a:not(:first-child){display:none}
+.hero{min-height:700px;padding:44px 20px 0}h1{font-size:54px;margin-top:20px}.lead{font-size:18px;margin-top:20px}
+.go{flex-direction:column;gap:4px;margin-top:24px}
+.stripes{height:150px}
+.steps{grid-template-columns:1fr;gap:32px;padding:56px 20px 72px}
+footer{padding:24px 20px;flex-direction:column;gap:8px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<header><img src="../../assets/wordmark-white.svg" alt="Convex"><nav><a href="#start">Start</a><a href="#setup">Setup</a><a href="GUIDE.md">GUIDE.md</a></nav></header>
+<section class="hero" id="start">
+<h1>Ship with Convex and Grok Bot</h1>
+<p class="lead"><b>A working web app with a database and live updates</b>, at a public convex.site link. No Convex experience needed. No account needed to start.</p>
+<div class="go">
+<a href="#template"><span>Start from the Apps template</span><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<a href="#plugin"><span>Add the Convex plugin</span><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+</div>
+<img class="stripes" src="../../assets/stripes-wide.svg" alt="">
+</section>
+<section class="steps" id="setup">
+<div><h3>Build locally</h3><code>npx convex dev</code></div>
+<div><h3>Log in</h3><code>npx convex login --device-name my-laptop</code></div>
+<div><h3>Deploy</h3><code>npx convex deploy -y</code></div>
+<div><h3>Host the frontend</h3><code>npx @convex-dev/static-hosting deploy --skip-convex</code></div>
+<div><h3>Share the link</h3><code>https://&lt;name&gt;.convex.site</code></div>
+</section>
+<footer><span>Made with <a href="https://x.com/bot">Grok Bot</a></span><span>Plain Markdown version: GUIDE.md</span></footer>
+</body></html>

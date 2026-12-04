@@ -1,0 +1,31 @@
+# Dependencies
+node_modules/
+
+# Build output (rebuilt by `npm run build`)
+dist/
+
+# Environment and local Convex state. Never commit deploy keys or tokens.
+.env
+.env.*
+!.env.example
+.convex/
+convex/_generated/
+
+# Scratch output from the screenshot and video scripts
+screenshots-scratch/
+og-frames/
+*.webm
+*.log
+
+# Python and editor caches
+__pycache__/
+*.pyc
+.vscode/
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Local notes for the README writer
+README-FACTS.md

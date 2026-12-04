@@ -1,0 +1,73 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to ship with Convex and Grok Bot</title><link rel="stylesheet" href="fonts.css">
+<style>
+:root{--paper:#F7EEDD;--grid:#E1D8C5;--panel:#FFFCF3;--row:#F3EAD9;--ink:#1a1a1a;--soft:#4a4238;--purple:#8D2676;--ease:cubic-bezier(.23,1,.32,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background-color:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:48px 48px;background-position:-1px -1px;color:var(--ink);font-family:'Inter',Arial,sans-serif;font-size:16px;line-height:1.5}
+a{color:inherit}
+header{background:var(--ink);height:72px;display:flex;align-items:center;justify-content:space-between;padding:0 48px}
+header img{height:52px;display:block;margin-left:-14px}
+nav{display:flex;gap:32px;font-size:16px;font-weight:700}
+nav a{text-decoration:none;color:#F7EEDD}
+.wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:48px;padding:72px 48px 0}
+h1{font-family:'Inter Tight',Arial,sans-serif;font-weight:900;font-size:80px;line-height:.98;letter-spacing:-.04em;margin-top:0}
+.lead{font-size:20px;line-height:1.5;color:var(--soft);margin-top:24px;max-width:520px}
+.stack{display:flex;flex-direction:column;gap:24px}
+.card{background:var(--panel);border-radius:24px;padding:24px;display:flex;flex-direction:column;gap:16px}
+.card .top{display:flex;align-items:center;gap:16px}
+.ico{width:48px;height:48px;border-radius:16px;background:var(--ink);display:grid;place-items:center;flex:none}
+.ico svg{width:24px;height:24px;stroke:#F7EEDD;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.card h2{font-family:'Inter Tight',Arial,sans-serif;font-size:24px;font-weight:700;letter-spacing:-.02em;line-height:1.15}
+.card p{color:var(--soft);font-size:16px}
+.card .row{background:var(--row);border-radius:16px;padding:16px;font-family:'Plex Mono',monospace;font-size:14px;line-height:1.5}
+.card a.btn{align-self:flex-start;display:inline-flex;gap:8px;align-items:center;background:var(--ink);color:#F7EEDD;text-decoration:none;font-weight:700;padding:12px 24px;border-radius:16px;transition:transform 140ms var(--ease)}
+.card a.btn:active{transform:scale(.97)}
+.card a.btn svg{width:18px;height:18px;stroke:#F7EEDD;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.how{padding:72px 48px 96px}
+.how h2{font-family:'Inter Tight',Arial,sans-serif;font-size:40px;letter-spacing:-.03em;font-weight:900;margin-bottom:24px}
+.grid5{display:grid;grid-template-columns:repeat(5,1fr);gap:24px}
+.step{background:var(--panel);border-radius:24px;padding:24px;display:flex;flex-direction:column;gap:12px;min-height:200px}
+.step h3{font-family:'Inter Tight',Arial,sans-serif;font-size:24px;font-weight:700;letter-spacing:-.02em;line-height:1.15}
+.step code{margin-top:auto;font-family:'Plex Mono',monospace;font-size:14px;background:var(--row);border-radius:16px;padding:12px;word-break:break-word}
+footer{background:var(--ink);color:#F7EEDD;padding:28px 48px;display:flex;justify-content:space-between;font-size:14px}
+footer a{color:#F7EEDD;font-weight:700}
+@media (max-width:700px){
+header{padding:0 20px;height:60px}nav a:not(:first-child){display:none}
+.wrap{grid-template-columns:1fr;gap:32px;padding:40px 20px 0}
+h1{font-size:46px;margin-top:16px}.lead{font-size:18px}
+.card{padding:20px;border-radius:24px}
+.how{padding:48px 20px 64px}.how h2{font-size:32px}.grid5{grid-template-columns:1fr}.step{min-height:0}
+footer{padding:24px 20px;flex-direction:column;gap:8px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<header><img src="../../assets/wordmark-cream.svg" alt="Convex"><nav><a href="#start">Start</a><a href="#setup">Setup</a><a href="GUIDE.md">GUIDE.md</a></nav></header>
+<main class="wrap" id="start">
+<div>
+<h1>Ship an app with Convex and Grok Bot</h1>
+<p class="lead">A working web app with a database and live updates, at a public convex.site link. No Convex experience needed, and no account to start.</p>
+</div>
+<div class="stack">
+<div class="card" id="template">
+<div class="top"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4zM4 9h16M9 9v11"/></svg></div><h2>Apps template</h2></div>
+<p>Builds a Vite, React and TypeScript app on Convex, reads the current docs first and develops on a local deployment.</p>
+<div class="row">x.ai/bot/OPLop__-mqSsyQheR5JYv</div>
+<a class="btn" href="https://x.ai/bot/OPLop__-mqSsyQheR5JYv">Use the template <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+</div>
+<div class="card" id="plugin">
+<div class="top"><div class="ico"><svg viewBox="0 0 24 24"><path d="M9 3v5M15 3v5M6 8h12v4a6 6 0 0 1-12 0zM12 18v3"/></svg></div><h2>Convex plugin</h2></div>
+<p>Gives your bot Convex tools to list functions and tables, read data and logs, and run functions.</p>
+<div class="row">x.ai/bot/plugin/233</div>
+<a class="btn" href="https://x.ai/bot/plugin/233">Add the plugin <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+</div>
+</div>
+</main>
+<section class="how" id="setup"><h2>Five steps to a public link</h2>
+<div class="grid5">
+<div class="step"><h3>Build locally</h3><code>npx convex dev</code></div>
+<div class="step"><h3>Log in</h3><code>npx convex login --device-name my-laptop</code></div>
+<div class="step"><h3>Deploy</h3><code>npx convex deploy -y</code></div>
+<div class="step"><h3>Host the frontend</h3><code>npx @convex-dev/static-hosting deploy --skip-convex</code></div>
+<div class="step"><h3>Share</h3><code>https://&lt;name&gt;.convex.site</code></div>
+</div></section>
+<footer><span>Made with <a href="https://x.com/bot">Grok Bot</a></span><span>Plain Markdown version: GUIDE.md</span></footer>
+</body></html>

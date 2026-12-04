@@ -1,0 +1,59 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to ship with Convex and Grok Bot</title><link rel="stylesheet" href="fonts.css">
+<style>
+:root{--paper:#F7EEDD;--grid:#E1D8C5;--ink:#1a1a1a;--soft:#4a4238;--dark:#281d1d;--ease:cubic-bezier(.23,1,.32,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background-color:var(--paper);color:var(--ink);font-family:'Inter',Arial,sans-serif;font-size:16px;line-height:1.5}
+a{color:inherit}
+header{background:var(--paper);height:72px;display:flex;align-items:center;justify-content:space-between;padding:0 56px}
+header img{height:52px;display:block;margin-left:-14px}
+nav{display:flex;gap:32px;font-size:16px;font-weight:700}
+nav a{text-decoration:none}
+.hero{position:relative;height:728px;overflow:hidden;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:56px 56px;background-position:-1px -1px}
+.copy{position:absolute;left:56px;top:48px;width:700px}
+h1{font-family:"Inter Tight",Arial,sans-serif;font-weight:900;font-size:100px;line-height:.94;letter-spacing:-.04em;word-spacing:.06em}
+.lead{font-size:22px;line-height:1.45;margin-top:28px;max-width:560px;color:var(--soft)}
+.links{margin-top:28px;display:flex;gap:32px;font-weight:700;font-size:18px}
+.links a{display:inline-flex;gap:10px;align-items:center;text-decoration:none;border-bottom:3px solid var(--ink);padding-bottom:4px;transition:transform 140ms var(--ease)}
+.links a:active{transform:scale(.97)}
+.links svg{width:18px;height:18px;stroke:var(--ink);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.chat{position:absolute;right:56px;top:24px;width:400px;display:flex;flex-direction:column;gap:12px}
+.b{padding:16px 20px;border-radius:24px;font-size:16px;line-height:1.45;max-width:340px}
+.me{align-self:flex-end;background:var(--ink);color:#F7EEDD;border-bottom-right-radius:8px}
+.bot{align-self:flex-start;background:#fffcf3;color:var(--ink);border-bottom-left-radius:8px}
+.bot code{font-family:'Plex Mono',monospace;font-size:14px;display:block;margin-top:8px;color:#8D2676}
+.stripes{position:absolute;left:0;right:0;bottom:-6px;height:300px;width:100%;object-fit:cover;object-position:right bottom}
+.band{background:var(--dark);color:#F7EEDD;padding:40px 56px;display:flex;align-items:center;justify-content:space-between}
+.band p{font-family:'Inter Tight',Arial,sans-serif;font-size:28px;font-weight:700;letter-spacing:-.02em;max-width:700px;line-height:1.2}
+.band .cmd{font-family:'Plex Mono',monospace;font-size:14px;color:#faf4e9;border:2px solid rgba(255,255,255,.2);border-radius:10px;padding:14px 18px}
+footer{background:var(--dark);color:#F7EEDD;padding:0 56px 28px;display:flex;justify-content:space-between;font-size:14px}
+footer a{color:#F7EEDD;font-weight:700}
+@media (max-width:700px){
+header{padding:0 20px;height:60px}nav a:not(:first-child){display:none}
+.hero{height:auto;min-height:760px;padding:32px 20px 0}
+.copy,.chat{position:static;width:auto}
+h1{font-size:50px}.lead{font-size:18px}.links{flex-direction:column;gap:12px;align-items:flex-start;font-size:16px}
+.chat{margin-top:32px}.b{font-size:15px}
+.stripes{height:150px}.hero{padding-bottom:170px}
+.band{flex-direction:column;align-items:flex-start;gap:20px;padding:32px 20px}.band p{font-size:22px}
+footer{padding:0 20px 24px;flex-direction:column;gap:8px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<header><img src="../../assets/wordmark-black.svg" alt="Convex"><nav><a href="#">Start</a><a href="#">Setup</a><a href="GUIDE.md">GUIDE.md</a></nav></header>
+<section class="hero">
+<div class="copy">
+<h1>Say what you want. Ship it on Convex.</h1>
+<p class="lead">Tell your Grok Bot what to build. It sets up Convex, builds the app and gives you a public link.</p>
+<div class="links"><a href="#">Start from the template <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a href="#">Add the plugin <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+</div>
+<div class="chat">
+<div class="b me">Build me a shared shopping list app on Convex. Keep it live across tabs.</div>
+<div class="b bot">Done. It runs locally with a database and live updates. Want it public?</div>
+<div class="b me">Yes, deploy it.</div>
+<div class="b bot">It is live.<code>https://&lt;name&gt;.convex.site</code></div>
+</div>
+<img class="stripes" src="../../assets/stripes-wide.svg" alt="">
+</section>
+<section class="band"><p>Five steps from an empty folder to a link you can send to anyone.</p><div class="cmd">npx convex deploy -y</div></section>
+<footer><span>Made with <a href="https://x.com/bot">Grok Bot</a></span><span>Plain Markdown version: GUIDE.md</span></footer>
+</body></html>

@@ -1,0 +1,67 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to ship with Convex and Grok Bot</title><link rel="stylesheet" href="fonts.css">
+<style>
+:root{--bg:#190e0e;--side:#1f1414;--row:#281d1d;--line:rgba(255,255,255,.15);--ink:#faf4e9;--mute:#c9c2b8;--peach:#ffd7bf;--tan:#f4dcb4;--ease:cubic-bezier(.23,1,.32,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:'Inter',Arial,sans-serif;font-size:16px;line-height:1.55}
+a{color:inherit}
+header{background:#281d1d;height:72px;display:flex;align-items:center;justify-content:space-between;padding:0 40px}
+header img{height:52px;display:block;margin-left:-14px}
+nav{display:flex;gap:32px;font-family:'Plex Mono',monospace;font-size:14px}
+nav a{text-decoration:none;color:var(--mute)}
+.layout{display:grid;grid-template-columns:260px 1fr;min-height:728px}
+aside{background:var(--side);padding:40px 24px 40px 40px}
+aside a{display:block;text-decoration:none;color:var(--mute);padding:8px 0;font-size:16px;transition:color 140ms var(--ease)}
+aside a.on{color:var(--ink);font-weight:700}
+@media (hover:hover) and (pointer:fine){aside a:hover{color:var(--ink)}}
+main{padding:56px 56px 72px;display:grid;grid-template-columns:1fr 440px;gap:56px;align-content:start}
+h1{font-family:'Inter Tight',Arial,sans-serif;font-weight:900;font-size:64px;line-height:.98;letter-spacing:-.04em;margin-top:0}
+.lead{font-size:20px;color:var(--mute);margin-top:24px;max-width:560px}
+.lead b{color:var(--ink)}
+.hand{color:var(--mute);margin:40px 0 12px}
+.cmd{display:flex;align-items:center;gap:16px;border:2px solid var(--line);background:var(--row);border-radius:10px;padding:16px 20px;font-family:'Plex Mono',monospace;font-size:14px;color:var(--ink);line-height:1.5}
+.cmd .p{color:var(--peach)}
+.cmd svg{width:20px;height:20px;stroke:var(--mute);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none;margin-left:auto}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:40px}
+.two a{display:block;text-decoration:none;border-top:2px solid var(--ink);padding-top:16px}
+.two b{font-family:'Inter Tight',Arial,sans-serif;font-size:24px;letter-spacing:-.02em;display:block;margin-bottom:6px}
+.two span{color:var(--mute);font-size:16px}
+.file{border:2px solid var(--line);background:var(--row);border-radius:10px;overflow:hidden;align-self:start}
+.file .bar{display:flex;align-items:center;gap:12px;padding:12px 16px;background:#190e0e;font-family:'Plex Mono',monospace;font-size:14px;color:var(--mute)}
+.file .bar svg{width:18px;height:18px;stroke:var(--peach);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.file pre{font-family:'Plex Mono',monospace;font-size:14px;line-height:1.7;padding:16px 0;color:var(--ink);white-space:pre-wrap}
+.file pre span{display:block;padding:0 16px 0 52px;position:relative}
+.file pre span::before{content:attr(data-n);position:absolute;left:0;width:36px;text-align:right;color:#8b8b8e}
+.file .h{color:var(--peach)}.file .m{color:var(--mute)}.file .c{color:var(--tan)}
+.file .hl{background:rgba(243,176,29,.14);box-shadow:inset 3px 0 0 #F3B01D}
+footer{background:#281d1d;padding:28px 40px;display:flex;justify-content:space-between;font-family:'Plex Mono',monospace;font-size:14px;color:var(--mute)}
+footer a{color:var(--ink)}
+@media (max-width:700px){
+header{padding:0 20px;height:60px}nav a:not(:first-child){display:none}
+.layout{grid-template-columns:1fr}aside{display:none}
+main{grid-template-columns:1fr;padding:36px 20px 56px;gap:32px}
+h1{font-size:40px}.lead{font-size:18px}.two{grid-template-columns:1fr}.cmd{font-size:13px}
+footer{padding:24px 20px;flex-direction:column;gap:8px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<header><img src="../../assets/wordmark-white.svg" alt="Convex"><nav><a href="#">Guide</a><a href="GUIDE.md">GUIDE.md</a><a href="https://docs.convex.dev/llms.txt">llms.txt</a></nav></header>
+<div class="layout">
+<aside><a class="on" href="#">Pick a starting point</a><a href="#">Build a new app</a><a href="#">Add Convex to an app</a><a href="#">First-time setup</a><a href="#">Share it</a><a href="#">Dev and production</a><a href="#">Troubleshooting</a></aside>
+<main>
+<div>
+<h1>Ship with Convex and Grok Bot</h1>
+<p class="lead"><b>This guide is plain Markdown.</b> Read it yourself, or hand the link to your bot and let it do the setup.</p>
+<p class="hand">Hand this guide to your bot with one line:</p>
+<div class="cmd"><span class="p">&gt;</span><span>Read the guide at this site's GUIDE.md and build me an app on Convex.</span><svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg></div>
+<div class="two">
+<a href="#"><b>Apps template</b><span>New app with Vite, React and TypeScript.</span></a>
+<a href="#"><b>Convex plugin</b><span>Tools for a new or an existing app.</span></a>
+</div>
+</div>
+<div class="file">
+<div class="bar"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M9 13h6M9 17h6"/></svg>GUIDE.md</div>
+<pre><span data-n="1" class="h"># How to ship with Convex and Grok Bot</span><span data-n="2"> </span><span data-n="3" class="m">You will end up with a working web app,</span><span data-n="4" class="m">with a database and live updates, at a</span><span data-n="5" class="m">public https://&lt;name&gt;.convex.site link.</span><span data-n="6"> </span><span data-n="7" class="h">## Pick a starting point</span><span data-n="8"> </span><span data-n="9" class="hl">**Apps template** x.ai/bot/OPLop__-mqSsyQheR5JYv</span><span data-n="10" class="m">Vite + React + TypeScript on Convex.</span><span data-n="11"> </span><span data-n="12" class="hl">**Convex plugin** x.ai/bot/plugin/233</span><span data-n="13" class="m">List functions and tables, read data,</span><span data-n="14" class="m">run functions.</span><span data-n="15"> </span><span data-n="16" class="h">## First-time Convex setup</span><span data-n="17" class="c">npx convex login --device-name my-laptop</span><span data-n="18" class="c">npx convex deploy -y</span></pre>
+</div>
+</main></div>
+<footer><span>Made with <a href="https://x.com/bot">Grok Bot</a></span><span>GUIDE.md is the source of this page</span></footer>
+</body></html>

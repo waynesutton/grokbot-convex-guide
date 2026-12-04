@@ -1,0 +1,19 @@
+{
+  "name": "ship-convex-grokbot",
+  "private": true,
+  "version": "0.1.0",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "deploy": "npx convex deploy -y && npx @convex-dev/static-hosting deploy --skip-convex"
+  },
+  "dependencies": {
+    "@convex-dev/static-hosting": "^0.2.2",
+    "convex": "^1.51.1",
+    "marked": "^18.4.0"
+  },
+  "devDependencies": {
+    "playwright": "^1.65.2"
+  }
+}

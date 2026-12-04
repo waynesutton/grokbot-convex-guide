@@ -28,8 +28,11 @@ const h1 = tokens.find((t) => t.type === "heading" && t.depth === 1).text;
 const intro = tokens.find((t) => t.type === "paragraph");
 const sections = [];
 let cur = null;
+let pub = null; // a closed <details> block at the bottom of GUIDE.md
 for (const t of tokens) {
-  if (t.type === "heading" && t.depth === 2) { cur = { title: t.text, tokens: [] }; sections.push(cur); }
+  if (t.type === "html" && /^<details[\s>]/.test(t.raw)) { pub = { open: t.raw, tokens: [] }; cur = null; }
+  else if (pub) pub.tokens.push(t);
+  else if (t.type === "heading" && t.depth === 2) { cur = { title: t.text, tokens: [] }; sections.push(cur); }
   else if (cur) cur.tokens.push(t);
 }
 
@@ -46,11 +49,21 @@ const m = new Marked({
 });
 const introHtml = m.parseInline(intro.text);
 const START = "Pick a starting point";
+const PUB_ID = "publish-to-github";
 const navItems = sections.map((s) => ({ id: slug(s.title), title: s.title }));
+if (pub) navItems.push({ id: PUB_ID, title: "Publish to GitHub" });
+const CHEV = `<svg class="chev" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>`;
+
 const contentHtml = sections
   .filter((s) => s.title !== START)
   .map((s) => `<section id="${slug(s.title)}"><h2>${esc(s.title)}</h2>\n${m.parser(s.tokens)}</section>`)
   .join("\n");
+let pubHtml = "";
+if (pub) {
+  const summary = (pub.open.match(/<summary>([\s\S]*?)<\/summary>/) || [])[1] || "Details";
+  const body = pub.tokens.filter((t) => !(t.type === "html" && /^<\/details>\s*$/.test(t.raw)));
+  pubHtml = `<details class="pub" id="${PUB_ID}"><summary><span>${esc(summary.trim())}</span>${CHEV}</summary><div class="pub-body">\n${m.parser(body)}</div></details>`;
+}
 
 // ---- GUIDE.md preview (first lines of the real file)
 const lines = md.split("\n").slice(0, 7);
@@ -170,6 +183,18 @@ h2{font-family:"Inter Tight",Arial,Helvetica,sans-serif;font-weight:900;letter-s
 .content li{margin:8px 0;padding-left:4px}
 .content :not(pre)>code,.lead code{font-family:"Plex Mono",ui-monospace,Menlo,Consolas,monospace;font-size:.88em;background:var(--light-row);padding:2px 6px;border-radius:6px;word-break:break-word}
 .lead code{background:var(--row);color:var(--lace)}
+.pub{margin-top:64px;background:var(--light-panel);border-radius:20px;scroll-margin-top:24px}
+.pub>summary{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px;padding:16px 24px;font-size:18px;font-weight:700;line-height:1.3;color:var(--ink);cursor:pointer;list-style:none;border-radius:20px;-webkit-tap-highlight-color:transparent}
+.pub>summary::-webkit-details-marker{display:none}
+.pub>summary:focus-visible{outline:3px solid var(--purple);outline-offset:3px}
+.pub .chev{flex:none;transition:transform 180ms var(--ease)}
+.pub[open] .chev{transform:rotate(180deg)}
+.pub-body{padding:0 24px 24px}
+.pub-body>:first-child{margin-top:4px}
+.pub-body .code{background:var(--light-row)}
+.pub-body .code .copy:hover{background:var(--cream)}
+@media (hover:hover) and (pointer:fine){.pub>summary:hover .chev{color:var(--purple)}}
+@media (prefers-reduced-motion:reduce){.pub .chev{transition:none}}
 .code{position:relative;background:var(--light-panel);border-radius:16px;margin:16px 0}
 .code pre{padding:16px 64px 16px 16px;overflow-x:auto}
 .code code{font-family:"Plex Mono",ui-monospace,Menlo,Consolas,monospace;font-size:14px;line-height:1.6;white-space:pre-wrap;word-break:break-word}
@@ -206,6 +231,8 @@ footer .gh{width:16px;height:16px;display:block;flex:none}
 }
 @media (max-width:800px){
 .in{padding-left:30px;padding-right:30px}
+.pub>summary{padding:14px 18px;font-size:17px}
+.pub-body{padding:0 18px 20px}
 footer .in{padding-left:48px;padding-right:20px}
 .bot{left:2px;width:26px;height:26px}
 header,header .in{height:60px}header img{height:44px}header nav{gap:20px}
@@ -217,7 +244,8 @@ h1{font-size:42px}.lead{font-size:18px}
 .file{display:none}
 .content{grid-column:1;grid-row:auto}
 .content h2{font-size:28px}
-.content section{margin-top:48px}}
+.content section{margin-top:48px}
+.pub{margin-top:48px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -255,6 +283,7 @@ ${navItems.map((n) => `<a href="#${n.id}">${esc(n.title)}</a>`).join("\n")}
 </nav>
 <div class="content">
 ${contentHtml}
+${pubHtml}
 </div>
 <aside class="file" aria-label="The guide as plain Markdown">
 <div class="bar">${ICON.file}<a href="/GUIDE.md">GUIDE.md</a></div>
@@ -301,6 +330,10 @@ ${contentHtml}
       });
     });
   });
+  var pubEl = document.getElementById("publish-to-github");
+  function openPub() { if (pubEl && location.hash === "#publish-to-github") pubEl.open = true; }
+  window.addEventListener("hashchange", openPub); openPub();
+  [].slice.call(document.querySelectorAll('.side a[href="#publish-to-github"]')).forEach(function (a) { a.addEventListener("click", function () { if (pubEl) pubEl.open = true; }); });
   var links = [].slice.call(document.querySelectorAll(".side a"));
   var targets = links.map(function (a) { return document.getElementById(a.getAttribute("href").slice(1)); });
   function mark(i) { links.forEach(function (a, j) { if (j === i) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); }); }

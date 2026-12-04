@@ -63,3 +63,47 @@ Send `https://<your-production-name>.convex.site`. A local deployment has no pub
 ## What was tested
 
 Run on a fresh machine on 3 Dec 2026: scaffold, anonymous local deploy, cloud project, production deploy, static hosting and the plugin tools. Not run end to end: the Apps template (the description above is from its listing page), and the step from an anonymous project to a logged-in one.
+
+<details>
+<summary>Publish your app to GitHub from Grok Bot</summary>
+
+Grok Bot's own computer has no GitHub sign-in, and the GitHub connector we used can read repositories and work with issues, pull requests and branches but has no tool that pushes files. So the push happens on your computer, which already knows your GitHub login. Grok Bot builds one clean commit, hands it over as a git bundle, and runs the push there after you approve each command.
+
+**What you need.** An empty repository you created on github.com. A Mac connected to Grok Bot (it is listed under Settings, Computer) with git installed and already able to push to GitHub. We tested on a Mac. Never put a GitHub token on Grok Bot's computer: every Bot on your account shares it.
+
+**Send this to Grok Bot.** Fill in your project folder and repository.
+
+```
+Publish /workspace/<project> to https://github.com/<you>/<repo> on branch main. First run a security review and add a .gitignore that covers .env* and node_modules, plus a LICENSE and README. Never commit deploy keys, tokens or personal paths. Make one clean commit authored with my GitHub noreply email, bundle it, copy the bundle to my computer, and ask me before every command you run there. Show me what will be pushed and wait for my go.
+```
+
+**What Grok Bot does:**
+
+1. Reviews the project for secrets and adds the files above.
+2. Commits on `main` with your noreply address, which is `<id>+<you>@users.noreply.github.com`. Your numeric id is at `https://api.github.com/users/<you>`.
+3. Packs it on its computer: `git bundle create repo.bundle main`
+4. Copies `repo.bundle` to your computer and, one approved command at a time, runs this there:
+
+```
+git clone -b main repo.bundle <dir> && cd <dir> && git remote set-url origin https://github.com/<you>/<repo>.git && git push -u origin main
+```
+
+**Update the repository later.** Ask Grok Bot to publish your changes. It makes a small bundle of only what GitHub does not have yet, using the commit you last pushed:
+
+```
+git bundle create upd.bundle <lastpushed>..main
+```
+
+On your computer it then runs this inside the clone, again with your approval:
+
+```
+git pull --ff-only upd.bundle main && git push
+```
+
+If the clone is missing the `<lastpushed>` commit, the pull stops without changing anything. Ask Grok Bot to send a fresh full bundle instead.
+
+**Stay safe.** Read the security review before anything leaves the computer. Check that `.env*` is ignored and that no deploy key is in the history. Approve commands one at a time, and look at the remote URL before the first push. Under Settings, Computer, Your computer, the default is Ask every time. Leave it that way.
+
+**Other ways.** Running `gh auth login` on Grok Bot's computer would let it push directly, but we have not tested it, and it leaves a GitHub login on a computer shared by all your Bots. If your GitHub connector lists a tool that writes files or pushes commits, Grok Bot may be able to push without your computer. Ours did not have one, so we did not test that either.
+
+</details>

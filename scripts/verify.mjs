@@ -63,6 +63,9 @@ out.contrast = await p.evaluate(() => {
 out.links = await p.evaluate(() => [...new Set([...document.querySelectorAll("a[href]")].map((a) => a.href))]);
 
 // 4. copy buttons
+// copy buttons inside the closed GitHub toggle are hidden until it opens
+out.pubClosedOnLoad = await p.evaluate(() => { const d = document.querySelector("details.pub"); return d ? !d.open : null; });
+await p.evaluate(() => document.querySelectorAll("details").forEach((d) => (d.open = true)));
 const btns = await p.$$("button.copy");
 out.copy = [];
 for (const [i, btn] of btns.entries()) {
